@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi mamá luchadora</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #ffebee;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Pantalla de inicio para "engañar" al navegador */
+        #pantalla-inicio {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #ff4081;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            color: white;
+            flex-direction: column;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .fotos-flex {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .img-mama {
+            width: 100px; height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #ff4081;
+        }
+
+        .btn-abrir {
+            background: white;
+            color: #ff4081;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            top: 100%;
+            animation: float 4s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicio">
+        <h1>Para: Mi ama ❤️</h1>
+        <button class="btn-abrir" onclick="iniciarRegalo()">🎁</button>
+    </div>
+
+    <div class="container">
+        <h1>¡Feliz Día Mamá!</h1>
+        <div class="fotos-flex">
+            <img src="foto1.jpeg" alt="Foto 1" class="img-mama">
+            <img src="foto2.jpeg" alt="Foto 2" class="img-mama">
+            <img src="foto3.jpeg" alt="Foto 3" class="img-mama">
+        </div>
+        <p>¡Gracias por ser mi inspiracion a no rendirme!</p>
+        <p>Te amo mucho. 🌹</p>
+    </div>
+
+    <script>
+        function iniciarRegalo() {
+            // 1. Ocultar la pantalla de inicio
+            document.getElementById('pantalla-inicio').style.display = 'none';
+
+            // 2. Iniciar música
+            let audio = new Audio('musica.mp3');
+            audio.loop = true;
+            audio.play();
+
+            // 3. Lanzar corazones
+            setInterval(crearCorazon, 300);
+        }
+
+        function crearCorazon() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
